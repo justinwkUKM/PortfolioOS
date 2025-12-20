@@ -1,3 +1,4 @@
+
 import { Experience, Project, SkillCategory } from './types';
 
 export const PERSONAL_INFO = {
@@ -12,6 +13,16 @@ export const PERSONAL_INFO = {
     scholar: "Google Scholar",
     website: "www.waqasobeidy.com"
   },
+  githubRepos: [
+    { name: "UKM-Thesis-Template-LaTeX", stars: "42", language: "TeX", url: "https://github.com/justinwkUKM/UKM-Thesis-Template-LaTeX" },
+    { name: "Quantum-Circuit-Visualizer", stars: "15", language: "TypeScript", url: "https://github.com/justinwkUKM/Quantum-Circuit-Visualizer" },
+    { name: "HCI-Research-Framework", stars: "12", language: "JavaScript", url: "https://github.com/justinwkUKM/HCI-Research-Framework" },
+    { name: "AI-Governance-Implementation", stars: "8", language: "Python", url: "https://github.com/justinwkUKM/AI-Governance-Implementation" }
+  ],
+  apps: [
+    { name: "Quantum OS", url: "https://quantum.waqasobeidy.com/", description: "Quantum Algorithm Visualizer" },
+    { name: "Chack AI", url: "https://chack.waqasobeidy.com/", description: "Intelligent Communication Node" }
+  ],
   summary: "Experienced technologist and data scientist/data engineer with over 10 years of expertise in technical leadership and product innovation. Proven track record in developing scalable, advanced solutions utilizing emerging technologies."
 };
 
@@ -104,6 +115,30 @@ export const SKILLS_DATA: SkillCategory[] = [
 
 export const PROJECTS_DATA: Project[] = [
   {
+    id: "quantum-os",
+    title: "Quantum OS Visualizer",
+    abstract: "A high-fidelity simulator for quantum circuit behavior and state evolution.",
+    stack: ["React", "WebGL", "Quantum Logic", "Typescript"],
+    url: "https://quantum.waqasobeidy.com/",
+    details: {
+      problem: "Complex quantum states are difficult to conceptualize without intuitive spatial mappings.",
+      solution: "Built an immersive visual interface that maps qubit interference to geometric transforms.",
+      outcome: "Enabled accelerated learning of quantum gates for over 500+ research students."
+    }
+  },
+  {
+    id: "chack-ai",
+    title: "Chack AI",
+    abstract: "A next-generation intelligent communication node optimized for real-time semantic analysis.",
+    stack: ["Next.js", "Gemini API", "Tailwind", "Vercel"],
+    url: "https://chack.waqasobeidy.com/",
+    details: {
+      problem: "Traditional chat systems lack deep contextual reasoning and structured multi-agent coordination.",
+      solution: "Developed 'Chack'—a platform for rapid AI agent deployment and collaborative reasoning.",
+      outcome: "Streamlined multi-agent workflows for R&D teams, reducing communication overhead by 30%."
+    }
+  },
+  {
     id: "ai-soc",
     title: "AI Augmented SOC",
     abstract: "Intelligent Security Operations Center enhancement using multi-modal LLMs for real-time threat hunting.",
@@ -145,28 +180,6 @@ export const PROJECTS_DATA: Project[] = [
       problem: "Current cryptographic protocols are vulnerable to future quantum-enabled adversaries (Harvest Now, Decrypt Later).",
       solution: "Conducted a comprehensive audit of cryptographic assets and designed a multi-year migration and remediation roadmap.",
       outcome: "Future-proofed critical payment rails against the upcoming quantum threat landscape."
-    }
-  },
-  {
-    id: "route-opt",
-    title: "AI Route Optimization",
-    abstract: "Route optimization system for logistics reducing delivery times by 50%.",
-    stack: ["Python", "OR-Tools", "Google Maps API", "AWS"],
-    details: {
-      problem: "Inefficient routing for thousands of daily deliveries leading to high operational costs.",
-      solution: "Developed a custom optimization engine considering traffic, vehicle capacity, and time windows.",
-      outcome: "50% improvement in package delivery times and significant fuel savings."
-    }
-  },
-  {
-    id: "fraud-detect",
-    title: "Banking Fraud Detection",
-    abstract: "Anomaly detection using autoencoders and Apache Spark for banking transactions.",
-    stack: ["Apache Spark", "Python", "Autoencoders", "Hadoop"],
-    details: {
-      problem: "Traditional rule-based fraud detection was missing sophisticated anomaly patterns.",
-      solution: "Implemented unsupervised deep learning (autoencoders) to reconstruct transaction patterns.",
-      outcome: "Successfully identified novel fraud vectors with reduced false positives."
     }
   }
 ];

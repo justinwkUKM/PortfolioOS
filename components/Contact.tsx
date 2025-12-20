@@ -1,8 +1,9 @@
-import React from 'react';
+
 import { motion, Variants } from 'framer-motion';
-import { Linkedin, ExternalLink, Globe, Mail } from 'lucide-react';
-import AIAssistant from './AIAssistant';
+import { ExternalLink, Github, Linkedin, Zap } from 'lucide-react';
+import React from 'react';
 import { PERSONAL_INFO } from '../constants';
+import AIAssistant from './AIAssistant';
 
 const revealVariants: Variants = {
   hidden: { opacity: 0, scale: 0.95, filter: 'blur(10px)' },
@@ -16,7 +17,7 @@ const revealVariants: Variants = {
 
 const Contact: React.FC = () => {
   return (
-    <section id="contact" className="min-h-screen py-32 px-6 md:px-24 w-full relative">
+    <section id="contact" className="min-h-screen py-32 px-6 md:px-24 w-full relative transition-colors duration-500">
       <motion.div 
         className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20"
         initial="hidden"
@@ -29,59 +30,96 @@ const Contact: React.FC = () => {
           <div>
             <div className="flex items-center gap-4 mb-6">
               <span className="h-[2px] w-8 bg-neon-cyan" />
-              <h2 className="text-4xl md:text-5xl font-display font-bold tracking-tight">
-                <span className="text-gray-500 font-mono text-xl mr-2">05/</span>UPLINK
+              <h2 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-slate-900 dark:text-white transition-colors duration-500">
+                <span className="text-slate-400 dark:text-gray-500 font-mono text-xl mr-2">05/</span>UPLINK
               </h2>
             </div>
-            <p className="text-gray-400 font-body text-lg leading-relaxed max-w-md">
-              Establishing a secure connection for strategic collaboration and technical inquiry. 
-              The signal is always active.
+            <p className="text-slate-600 dark:text-gray-400 font-body text-lg leading-relaxed max-w-md transition-colors duration-500">
+              Establishing a secure connection for strategic collaboration. 
+              The digital command center is ready for transmission across primary nodes and active deployments.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6">
-            <motion.a 
-              href="https://www.linkedin.com/in/awesomistan/"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ x: 10, backgroundColor: 'rgba(0, 240, 255, 0.05)' }}
-              className="flex items-center justify-between p-6 bg-white/[0.02] border border-white/5 hover:border-neon-cyan/50 transition-all rounded-xl group"
-            >
-              <div className="flex items-center gap-6">
-                <div className="w-12 h-12 rounded-full bg-neon-cyan/10 flex items-center justify-center text-neon-cyan group-hover:shadow-[0_0_15px_rgba(0,240,255,0.3)] transition-all">
-                  <Linkedin size={24} />
+          <div className="grid grid-cols-1 gap-8">
+            {/* Social Uplinks */}
+            <div className="flex flex-col sm:flex-row gap-4">
+              <motion.a 
+                href={`https://${PERSONAL_INFO.social.linkedin}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ y: -5, backgroundColor: 'rgba(0, 240, 255, 0.05)' }}
+                className="flex-1 flex items-center justify-between p-6 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-cyan/50 transition-all rounded-xl group shadow-sm dark:shadow-none"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-neon-cyan/10 flex items-center justify-center text-neon-cyan transition-all">
+                    <Linkedin size={20} />
+                  </div>
+                  <div>
+                    <h4 className="text-slate-800 dark:text-white font-bold font-display text-sm">LinkedIn</h4>
+                    <p className="text-[9px] font-mono text-slate-500 dark:text-gray-500 uppercase tracking-widest font-bold">/awesomistan</p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="text-white font-bold font-display">LinkedIn Protocol</h4>
-                  <p className="text-xs font-mono text-gray-500 uppercase tracking-widest mt-1">/in/awesomistan</p>
-                </div>
-              </div>
-              <ExternalLink size={18} className="text-gray-600 group-hover:text-neon-cyan transition-colors" />
-            </motion.a>
+                <ExternalLink size={14} className="text-slate-400 dark:text-gray-600 group-hover:text-neon-cyan" />
+              </motion.a>
 
-            <div className="flex flex-wrap gap-4">
-              <div className="flex-1 min-w-[200px] p-6 bg-white/[0.02] border border-white/5 rounded-xl">
-                 <div className="flex items-center gap-3 text-neon-purple mb-2">
-                    <Mail size={16} />
-                    <span className="font-mono text-[10px] uppercase tracking-widest">Encrypted Mail</span>
-                 </div>
-                 <p className="text-sm font-body text-gray-300">waqasobeidy@gmail.com</p>
+              <motion.a 
+                href={`https://${PERSONAL_INFO.social.github}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ y: -5, backgroundColor: 'rgba(112, 0, 255, 0.05)' }}
+                className="flex-1 flex items-center justify-between p-6 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-purple/50 transition-all rounded-xl group shadow-sm dark:shadow-none"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-neon-purple/10 flex items-center justify-center text-neon-purple transition-all">
+                    <Github size={20} />
+                  </div>
+                  <div>
+                    <h4 className="text-slate-800 dark:text-white font-bold font-display text-sm">GitHub</h4>
+                    <p className="text-[9px] font-mono text-slate-500 dark:text-gray-500 uppercase tracking-widest font-bold">/justinwkUKM</p>
+                  </div>
+                </div>
+                <ExternalLink size={14} className="text-slate-400 dark:text-gray-600 group-hover:text-neon-purple" />
+              </motion.a>
+            </div>
+
+            {/* Deployed Nodes (Apps) */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-4">
+                <div className="h-[1px] flex-1 bg-slate-200 dark:bg-white/5" />
+                <span className="text-[9px] font-mono text-slate-400 dark:text-gray-500 uppercase tracking-widest font-bold">Active Deployment Nodes</span>
+                <div className="h-[1px] flex-1 bg-slate-200 dark:bg-white/5" />
               </div>
-              
-              <div className="flex-1 min-w-[200px] p-6 bg-white/[0.02] border border-white/5 rounded-xl">
-                 <div className="flex items-center gap-3 text-neon-cyan mb-2">
-                    <Globe size={16} />
-                    <span className="font-mono text-[10px] uppercase tracking-widest">Digital HQ</span>
-                 </div>
-                 <p className="text-sm font-body text-gray-300">waqasobeidy.com</p>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                {PERSONAL_INFO.apps.map((app) => (
+                  <motion.a 
+                    key={app.name}
+                    href={app.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ y: -5, backgroundColor: 'rgba(0, 240, 255, 0.05)' }}
+                    className="flex-1 flex items-center justify-between p-6 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-cyan/50 transition-all rounded-xl group shadow-sm dark:shadow-none"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-full bg-neon-cyan/5 flex items-center justify-center text-neon-cyan transition-all border border-neon-cyan/20">
+                        <Zap size={18} />
+                      </div>
+                      <div>
+                        <h4 className="text-slate-800 dark:text-white font-bold font-display text-sm">{app.name}</h4>
+                        <p className="text-[8px] font-mono text-slate-400 dark:text-gray-500 uppercase tracking-tighter font-bold">{app.description}</p>
+                      </div>
+                    </div>
+                    <ExternalLink size={14} className="text-slate-400 dark:text-gray-600 group-hover:text-neon-cyan" />
+                  </motion.a>
+                ))}
               </div>
             </div>
           </div>
           
-          <div className="pt-10 border-t border-white/5">
+          <div className="pt-6 border-t border-slate-200 dark:border-white/5">
              <div className="p-4 bg-neon-cyan/5 border border-neon-cyan/20 rounded-lg">
-                <p className="text-[11px] font-mono text-neon-cyan uppercase tracking-tighter leading-tight">
-                   Status: Operational // Available for Global R&D, Speaking engagements, and Technical Advisory.
+                <p className="text-[10px] font-mono text-neon-cyan uppercase tracking-tighter leading-tight font-bold">
+                   UPLINK STATUS: STABLE // NODES: ALL SYSTEMS ONLINE
                 </p>
              </div>
           </div>

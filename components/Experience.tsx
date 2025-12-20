@@ -1,9 +1,9 @@
+
 import React from 'react';
 import { motion, Variants } from 'framer-motion';
 import { Briefcase, Calendar, Terminal } from 'lucide-react';
 import { EXPERIENCE_DATA } from '../constants';
 
-// Fix: Explicitly type variants as Variants to resolve Transition 'ease' property string assignment error
 const revealVariants: Variants = {
   hidden: { opacity: 0, scale: 0.95, filter: 'blur(10px)' },
   visible: { 
@@ -27,11 +27,11 @@ const Experience: React.FC = () => {
         <div className="mb-20">
           <div className="flex items-center gap-4 mb-6">
               <span className="h-[2px] w-8 bg-neon-purple" />
-              <h2 className="text-4xl md:text-5xl font-display font-bold tracking-tight">
-                <span className="text-gray-500 font-mono text-xl mr-2">04/</span>LOGS
+              <h2 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-slate-900 dark:text-white transition-colors duration-500">
+                <span className="text-slate-400 dark:text-gray-500 font-mono text-xl mr-2">04/</span>LOGS
               </h2>
             </div>
-          <p className="text-gray-400 font-mono text-sm tracking-[0.2em] uppercase opacity-60">Chronological history of operational impact.</p>
+          <p className="text-slate-500 dark:text-gray-400 font-mono text-sm tracking-[0.2em] uppercase opacity-60 font-bold">Chronological history of operational impact.</p>
         </div>
 
         <div className="relative">
@@ -47,7 +47,7 @@ const Experience: React.FC = () => {
                   className={`relative flex flex-col md:flex-row gap-8 ${isLeft ? 'md:flex-row-reverse' : ''}`}
                 >
                   {/* Timeline Node */}
-                  <div className="absolute left-[-5px] md:left-1/2 top-0 w-2.5 h-2.5 bg-black border border-neon-cyan rounded-full z-10 md:-translate-x-1.25 shadow-[0_0_15px_rgba(0,240,255,0.4)]" />
+                  <div className="absolute left-[-5px] md:left-1/2 top-0 w-3 h-3 bg-white dark:bg-black border-2 border-neon-cyan rounded-full z-10 md:-translate-x-1.5 shadow-md dark:shadow-[0_0_15px_rgba(0,240,255,0.4)]" />
 
                   {/* Spacer */}
                   <div className="hidden md:block w-1/2" />
@@ -57,18 +57,18 @@ const Experience: React.FC = () => {
                     className="w-full md:w-1/2 pl-6 md:pl-0"
                     whileHover={{ scale: 1.01 }}
                   >
-                    <div className={`p-8 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-neon-cyan/20 transition-all ${isLeft ? 'md:mr-10' : 'md:ml-10'}`}>
+                    <div className={`p-8 rounded-2xl bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-cyan/20 shadow-sm hover:shadow-md dark:shadow-none transition-all duration-500 ${isLeft ? 'md:mr-10' : 'md:ml-10'}`}>
                       <div className="flex flex-col gap-2 mb-6">
                         <div className="flex items-center justify-between">
-                          <h3 className="text-xl font-bold text-white tracking-tight">{exp.role}</h3>
-                          <Terminal size={14} className="text-neon-cyan opacity-20" />
+                          <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">{exp.role}</h3>
+                          <Terminal size={14} className="text-neon-cyan opacity-40 dark:opacity-20" />
                         </div>
                         <div className="flex flex-wrap gap-4 mt-1">
-                          <div className="flex items-center gap-2 text-neon-cyan font-mono text-[11px] uppercase tracking-widest">
+                          <div className="flex items-center gap-2 text-neon-cyan font-mono text-[11px] uppercase tracking-widest font-bold">
                             <Briefcase size={12} />
                             <span>{exp.company}</span>
                           </div>
-                          <div className="flex items-center gap-2 text-gray-500 font-mono text-[11px] uppercase tracking-widest">
+                          <div className="flex items-center gap-2 text-slate-400 dark:text-gray-500 font-mono text-[11px] uppercase tracking-widest font-bold">
                             <Calendar size={12} />
                             <span>{exp.period}</span>
                           </div>
@@ -77,7 +77,7 @@ const Experience: React.FC = () => {
 
                       <ul className="space-y-4">
                         {exp.description.map((point, i) => (
-                          <li key={i} className="flex items-start gap-4 text-gray-400 text-sm leading-relaxed font-body">
+                          <li key={i} className="flex items-start gap-4 text-slate-600 dark:text-gray-400 text-sm leading-relaxed font-body">
                             <span className="mt-2 w-1 h-1 bg-neon-purple rounded-full shrink-0" />
                             {point}
                           </li>

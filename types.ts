@@ -1,3 +1,4 @@
+
 export interface Experience {
   id: string;
   role: string;
@@ -12,6 +13,7 @@ export interface Project {
   title: string;
   abstract: string;
   stack: string[];
+  url?: string;
   details: {
     problem: string;
     solution: string;

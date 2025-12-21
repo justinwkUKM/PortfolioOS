@@ -90,7 +90,7 @@ const Contact: React.FC = () => {
                 <div className="h-[1px] flex-1 bg-slate-200 dark:bg-white/5" />
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {PERSONAL_INFO.apps.map((app) => (
                   <motion.a 
                     key={app.name}
@@ -98,7 +98,7 @@ const Contact: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     whileHover={{ y: -5, backgroundColor: 'rgba(0, 240, 255, 0.05)' }}
-                    className="flex-1 flex items-center justify-between p-6 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-cyan/50 transition-all rounded-xl group shadow-sm dark:shadow-none"
+                    className="flex items-center justify-between p-6 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-cyan/50 transition-all rounded-xl group shadow-sm dark:shadow-none"
                   >
                     <div className="flex items-center gap-4">
                       <div className="w-10 h-10 rounded-full bg-neon-cyan/5 flex items-center justify-center text-neon-cyan transition-all border border-neon-cyan/20">

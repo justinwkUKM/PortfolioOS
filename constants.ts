@@ -21,7 +21,8 @@ export const PERSONAL_INFO = {
   ],
   apps: [
     { name: "Quantum OS", url: "https://quantum.waqasobeidy.com/", description: "Quantum Algorithm Visualizer" },
-    { name: "Chack AI", url: "https://chack.waqasobeidy.com/", description: "Intelligent Communication Node" }
+    { name: "Chack AI", url: "https://chack.waqasobeidy.com/", description: "Intelligent Communication Node" },
+    { name: "Verdict", url: "https://verdict.waqasobeidy.com/", description: "AI Decision Reasoning Engine" }
   ],
   summary: "Experienced technologist and data scientist/data engineer with over 10 years of expertise in technical leadership and product innovation. Proven track record in developing scalable, advanced solutions utilizing emerging technologies."
 };

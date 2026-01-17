@@ -36,7 +36,7 @@ const Experience: React.FC = () => {
 
         <div className="relative">
           {/* Vertical Line */}
-          <div className="absolute left-0 md:left-1/2 w-[1px] h-full bg-gradient-to-b from-neon-cyan via-neon-purple to-transparent opacity-20 transform md:-translate-x-1/2" />
+          <div className="absolute left-0 md:left-1/2 w-[1px] h-full bg-gradient-to-b from-cyan-700 dark:from-neon-cyan via-neon-purple to-transparent opacity-20 transform md:-translate-x-1/2" />
 
           <div className="space-y-24">
             {EXPERIENCE_DATA.map((exp, idx) => {
@@ -47,7 +47,7 @@ const Experience: React.FC = () => {
                   className={`relative flex flex-col md:flex-row gap-8 ${isLeft ? 'md:flex-row-reverse' : ''}`}
                 >
                   {/* Timeline Node */}
-                  <div className="absolute left-[-5px] md:left-1/2 top-0 w-3 h-3 bg-white dark:bg-black border-2 border-neon-cyan rounded-full z-10 md:-translate-x-1.5 shadow-md dark:shadow-[0_0_15px_rgba(0,240,255,0.4)]" />
+                  <div className="absolute left-[-5px] md:left-1/2 top-0 w-3 h-3 bg-white dark:bg-black border-2 border-cyan-700 dark:border-neon-cyan rounded-full z-10 md:-translate-x-1.5 shadow-md dark:shadow-[0_0_15px_rgba(0,240,255,0.4)]" />
 
                   {/* Spacer */}
                   <div className="hidden md:block w-1/2" />
@@ -57,14 +57,14 @@ const Experience: React.FC = () => {
                     className="w-full md:w-1/2 pl-6 md:pl-0"
                     whileHover={{ scale: 1.01 }}
                   >
-                    <div className={`p-8 rounded-2xl bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-cyan/20 shadow-sm hover:shadow-md dark:shadow-none transition-all duration-500 ${isLeft ? 'md:mr-10' : 'md:ml-10'}`}>
+                    <div className={`p-8 rounded-2xl bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-cyan-700/20 dark:hover:border-neon-cyan/20 shadow-sm hover:shadow-md dark:shadow-none transition-all duration-500 ${isLeft ? 'md:mr-10' : 'md:ml-10'}`}>
                       <div className="flex flex-col gap-2 mb-6">
                         <div className="flex items-center justify-between">
                           <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">{exp.role}</h3>
-                          <Terminal size={14} className="text-neon-cyan opacity-40 dark:opacity-20" />
+                          <Terminal size={14} className="text-cyan-700 dark:text-neon-cyan opacity-40 dark:opacity-20" />
                         </div>
                         <div className="flex flex-wrap gap-4 mt-1">
-                          <div className="flex items-center gap-2 text-neon-cyan font-mono text-[11px] uppercase tracking-widest font-bold">
+                          <div className="flex items-center gap-2 text-cyan-700 dark:text-neon-cyan font-mono text-[11px] uppercase tracking-widest font-bold">
                             <Briefcase size={12} />
                             <span>{exp.company}</span>
                           </div>

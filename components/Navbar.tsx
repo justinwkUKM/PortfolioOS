@@ -3,7 +3,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Cpu, Sun, Moon } from 'lucide-react';
 
-const navItems = [
+const baseNavItems = [
   { id: 'hero', label: 'Identity' },
   { id: 'about', label: 'Protocol' },
   { id: 'skills', label: 'Modules' },
@@ -11,16 +11,22 @@ const navItems = [
   { id: 'experience', label: 'Logs' },
   { id: 'contact', label: 'Uplink' },
   { id: 'attention', label: 'Neural' },
+  { id: 'engine', label: 'Engine' },
   { id: 'topology', label: 'Topology' },
 ];
 
 interface NavbarProps {
   isDark: boolean;
   toggleTheme: () => void;
+  showIntelligence: boolean;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
+const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme, showIntelligence }) => {
   const [isOpen, setIsOpen] = React.useState(false);
+
+  const navItems = showIntelligence 
+    ? [...baseNavItems, { id: 'research', label: 'Intelligence' }] 
+    : baseNavItems;
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -37,23 +43,23 @@ const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden md:flex items-center gap-6 lg:gap-8 px-6 lg:px-8 py-3 rounded-full bg-white/70 dark:bg-neon-panel/60 backdrop-blur-md border border-slate-200 dark:border-neon-cyan/20 shadow-lg dark:shadow-[0_0_20px_rgba(0,240,255,0.1)] transition-all duration-500"
+        className="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden md:flex items-center gap-4 lg:gap-6 px-6 lg:px-8 py-3 rounded-full bg-white/70 dark:bg-neon-panel/60 backdrop-blur-md border border-slate-200 dark:border-neon-cyan/20 shadow-lg dark:shadow-[0_0_20px_rgba(0,240,255,0.1)] transition-all duration-500"
       >
         <div 
           onClick={() => scrollToSection('hero')}
-          className="cursor-pointer text-slate-800 dark:text-neon-cyan hover:text-neon-cyan dark:hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.8)] transition-all"
+          className="cursor-pointer text-slate-800 dark:text-neon-cyan hover:text-cyan-700 dark:hover:text-neon-cyan dark:hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.8)] transition-all"
         >
           <Cpu size={22} />
         </div>
 
         <div className="w-[1px] h-6 bg-slate-200 dark:bg-white/10" />
 
-        <div className="flex gap-4 lg:gap-6">
+        <div className="flex gap-3 lg:gap-4 overflow-x-auto no-scrollbar">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => scrollToSection(item.id)}
-              className="text-[9px] lg:text-[10px] font-mono font-bold tracking-widest text-slate-500 dark:text-gray-400 hover:text-neon-cyan dark:hover:text-neon-cyan transition-colors uppercase whitespace-nowrap"
+              className="text-[8px] lg:text-[9px] font-mono font-bold tracking-widest text-slate-500 dark:text-gray-400 hover:text-cyan-700 dark:hover:text-neon-cyan transition-colors uppercase whitespace-nowrap"
             >
               {item.label}
             </button>
@@ -84,13 +90,13 @@ const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
       <div className="fixed top-4 right-4 z-50 md:hidden flex gap-2">
         <button 
           onClick={toggleTheme}
-          className="p-3 bg-white/80 dark:bg-neon-panel/80 backdrop-blur border border-slate-200 dark:border-neon-cyan/30 rounded-full text-slate-600 dark:text-neon-cyan shadow-md"
+          className="p-3 bg-white/80 dark:bg-neon-panel/80 backdrop-blur border border-slate-200 dark:border-neon-cyan/30 rounded-full text-slate-600 dark:text-cyan-700 shadow-md"
         >
           {isDark ? <Moon size={20} /> : <Sun size={20} />}
         </button>
         <button 
           onClick={() => setIsOpen(!isOpen)}
-          className="p-3 bg-white/80 dark:bg-neon-panel/80 backdrop-blur border border-slate-200 dark:border-neon-cyan/30 rounded-full text-slate-600 dark:text-neon-cyan shadow-md"
+          className="p-3 bg-white/80 dark:bg-neon-panel/80 backdrop-blur border border-slate-200 dark:border-neon-cyan/30 rounded-full text-slate-600 dark:text-cyan-700 shadow-md"
         >
           {isOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -109,7 +115,7 @@ const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-2xl font-display font-bold text-slate-900 dark:text-white hover:text-neon-cyan tracking-widest uppercase"
+                className="text-2xl font-display font-bold text-slate-900 dark:text-white hover:text-cyan-700 dark:hover:text-neon-cyan tracking-widest uppercase"
               >
                 {item.label}
               </button>

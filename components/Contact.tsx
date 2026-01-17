@@ -29,7 +29,7 @@ const Contact: React.FC = () => {
         <div className="flex flex-col justify-center space-y-12">
           <div>
             <div className="flex items-center gap-4 mb-6">
-              <span className="h-[2px] w-8 bg-neon-cyan" />
+              <span className="h-[2px] w-8 bg-cyan-700 dark:bg-neon-cyan" />
               <h2 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-slate-900 dark:text-white transition-colors duration-500">
                 <span className="text-slate-400 dark:text-gray-500 font-mono text-xl mr-2">05/</span>UPLINK
               </h2>
@@ -47,11 +47,11 @@ const Contact: React.FC = () => {
                 href={`https://${PERSONAL_INFO.social.linkedin}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ y: -5, backgroundColor: 'rgba(0, 240, 255, 0.05)' }}
-                className="flex-1 flex items-center justify-between p-6 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-cyan/50 transition-all rounded-xl group shadow-sm dark:shadow-none"
+                whileHover={{ y: -5, backgroundColor: 'rgba(0, 136, 204, 0.05)' }}
+                className="flex-1 flex items-center justify-between p-6 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-cyan-700/50 dark:hover:border-neon-cyan/50 transition-all rounded-xl group shadow-sm dark:shadow-none"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-full bg-neon-cyan/10 flex items-center justify-center text-neon-cyan transition-all">
+                  <div className="w-10 h-10 rounded-full bg-cyan-700/10 dark:bg-neon-cyan/10 flex items-center justify-center text-cyan-700 dark:text-neon-cyan transition-all">
                     <Linkedin size={20} />
                   </div>
                   <div>
@@ -59,7 +59,7 @@ const Contact: React.FC = () => {
                     <p className="text-[9px] font-mono text-slate-500 dark:text-gray-500 uppercase tracking-widest font-bold">/awesomistan</p>
                   </div>
                 </div>
-                <ExternalLink size={14} className="text-slate-400 dark:text-gray-600 group-hover:text-neon-cyan" />
+                <ExternalLink size={14} className="text-slate-400 dark:text-gray-600 group-hover:text-cyan-700 dark:group-hover:text-neon-cyan" />
               </motion.a>
 
               <motion.a 
@@ -97,11 +97,11 @@ const Contact: React.FC = () => {
                     href={app.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ y: -5, backgroundColor: 'rgba(0, 240, 255, 0.05)' }}
-                    className="flex items-center justify-between p-6 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-neon-cyan/50 transition-all rounded-xl group shadow-sm dark:shadow-none"
+                    whileHover={{ y: -5, backgroundColor: 'rgba(0, 136, 204, 0.05)' }}
+                    className="flex items-center justify-between p-6 bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 hover:border-cyan-700/50 dark:hover:border-neon-cyan/50 transition-all rounded-xl group shadow-sm dark:shadow-none"
                   >
                     <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full bg-neon-cyan/5 flex items-center justify-center text-neon-cyan transition-all border border-neon-cyan/20">
+                      <div className="w-10 h-10 rounded-full bg-cyan-700/5 dark:bg-neon-cyan/5 flex items-center justify-center text-cyan-700 dark:text-neon-cyan transition-all border border-cyan-700/20 dark:border-neon-cyan/20">
                         <Zap size={18} />
                       </div>
                       <div>
@@ -109,7 +109,7 @@ const Contact: React.FC = () => {
                         <p className="text-[8px] font-mono text-slate-400 dark:text-gray-500 uppercase tracking-tighter font-bold">{app.description}</p>
                       </div>
                     </div>
-                    <ExternalLink size={14} className="text-slate-400 dark:text-gray-600 group-hover:text-neon-cyan" />
+                    <ExternalLink size={14} className="text-slate-400 dark:text-gray-600 group-hover:text-cyan-700 dark:group-hover:text-neon-cyan" />
                   </motion.a>
                 ))}
               </div>
@@ -117,8 +117,8 @@ const Contact: React.FC = () => {
           </div>
           
           <div className="pt-6 border-t border-slate-200 dark:border-white/5">
-             <div className="p-4 bg-neon-cyan/5 border border-neon-cyan/20 rounded-lg">
-                <p className="text-[10px] font-mono text-neon-cyan uppercase tracking-tighter leading-tight font-bold">
+             <div className="p-4 bg-cyan-700/5 dark:bg-neon-cyan/5 border border-cyan-700/20 dark:border-neon-cyan/20 rounded-lg">
+                <p className="text-[10px] font-mono text-cyan-700 dark:text-neon-cyan uppercase tracking-tighter leading-tight font-bold">
                    UPLINK STATUS: STABLE // NODES: ALL SYSTEMS ONLINE
                 </p>
              </div>

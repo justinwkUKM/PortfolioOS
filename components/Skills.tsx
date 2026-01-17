@@ -64,10 +64,11 @@ const Skills: React.FC = () => {
                 <Radar
                   name="Proficiency"
                   dataKey="A"
-                  stroke="#00F0FF"
+                  stroke="currentColor"
                   strokeWidth={2}
-                  fill="#00F0FF"
+                  fill="currentColor"
                   fillOpacity={0.1}
+                  className="text-cyan-700 dark:text-neon-cyan"
                 />
               </RadarChart>
             </ResponsiveContainer>
@@ -89,8 +90,8 @@ const Skills: React.FC = () => {
                       whileHover={{ x: 5 }}
                     >
                       <div className="flex justify-between items-center text-[10px] md:text-[11px] font-mono font-bold">
-                        <span className="text-slate-600 dark:text-gray-300 group-hover:text-neon-cyan transition-colors uppercase tracking-widest">{skill.name}</span>
-                        <span className="text-neon-cyan opacity-80 dark:opacity-50">{skill.level}%</span>
+                        <span className="text-slate-600 dark:text-gray-300 group-hover:text-cyan-700 dark:group-hover:text-neon-cyan transition-colors uppercase tracking-widest">{skill.name}</span>
+                        <span className="text-cyan-700 dark:text-neon-cyan opacity-80 dark:opacity-50">{skill.level}%</span>
                       </div>
                       <div className="h-[2px] w-full bg-slate-200 dark:bg-white/10 relative overflow-hidden rounded-full">
                         <motion.div 
@@ -98,7 +99,7 @@ const Skills: React.FC = () => {
                           whileInView={{ width: `${skill.level}%` }}
                           viewport={{ once: true }}
                           transition={{ duration: 1.5, ease: "easeOut" }}
-                          className="h-full bg-neon-cyan"
+                          className="h-full bg-cyan-700 dark:bg-neon-cyan"
                         />
                       </div>
                     </motion.div>

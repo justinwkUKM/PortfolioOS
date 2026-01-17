@@ -32,3 +32,12 @@ export interface ChatMessage {
   timestamp: Date;
   isStreaming?: boolean;
 }
+
+export interface Publication {
+  id: string;
+  title: string;
+  authors: string[];
+  published: string;
+  summary: string;
+  link: string;
+}

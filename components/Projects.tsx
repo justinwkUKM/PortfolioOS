@@ -29,7 +29,7 @@ const Projects: React.FC = () => {
       >
         <div className="mb-12">
           <div className="flex items-center gap-4 mb-6">
-              <span className="h-[2px] w-8 bg-neon-cyan" />
+              <span className="h-[2px] w-8 bg-cyan-700 dark:bg-neon-cyan" />
               <h2 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-slate-900 dark:text-white transition-colors duration-500">
                 <span className="text-slate-400 dark:text-gray-500 font-mono text-xl mr-2">03/</span>OUTPUT LOG
               </h2>
@@ -44,16 +44,16 @@ const Projects: React.FC = () => {
               whileHover={{ scale: 1.02, y: -5 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => setSelectedProject(project)}
-              className="group cursor-pointer bg-white dark:bg-neon-panel/40 border border-slate-200 dark:border-white/5 hover:border-neon-cyan/50 p-8 rounded-xl shadow-sm hover:shadow-xl dark:shadow-none dark:hover:shadow-[0_0_30px_rgba(0,240,255,0.05)] transition-all duration-300 flex flex-col h-full"
+              className="group cursor-pointer bg-white dark:bg-neon-panel/40 border border-slate-200 dark:border-white/5 hover:border-cyan-700/50 dark:hover:border-neon-cyan/50 p-8 rounded-xl shadow-sm hover:shadow-xl dark:shadow-none dark:hover:shadow-[0_0_30px_rgba(0,240,255,0.05)] transition-all duration-300 flex flex-col h-full"
             >
-              <div className="flex justify-between items-start mb-6 text-neon-purple group-hover:text-neon-cyan transition-colors">
+              <div className="flex justify-between items-start mb-6 text-neon-purple group-hover:text-cyan-700 dark:group-hover:text-neon-cyan transition-colors">
                 <Folder size={28} strokeWidth={1.5} />
                 <div className="flex flex-col items-end">
                   <div className="text-[10px] font-mono text-slate-400 dark:opacity-30 group-hover:opacity-100 transition-opacity font-bold">0x{idx.toString(16).toUpperCase()}</div>
-                  {project.url && <div className="text-[9px] font-mono text-neon-cyan mt-1 animate-pulse font-bold">LIVE</div>}
+                  {project.url && <div className="text-[9px] font-mono text-cyan-700 dark:text-neon-cyan mt-1 animate-pulse font-bold">LIVE</div>}
                 </div>
               </div>
-              <h3 className="text-xl font-bold font-display text-slate-900 dark:text-white mb-3 group-hover:text-neon-cyan transition-colors">{project.title}</h3>
+              <h3 className="text-xl font-bold font-display text-slate-900 dark:text-white mb-3 group-hover:text-cyan-700 dark:group-hover:text-neon-cyan transition-colors">{project.title}</h3>
               <p className="text-slate-500 dark:text-gray-400 text-sm mb-6 leading-relaxed line-clamp-3 font-body">{project.abstract}</p>
               
               <div className="flex flex-wrap gap-2 mt-auto">
@@ -63,7 +63,7 @@ const Projects: React.FC = () => {
                   </span>
                 ))}
                 {project.stack.length > 3 && (
-                  <span className="text-[9px] font-mono text-neon-cyan px-2 py-0.5 font-bold">+{project.stack.length - 3}</span>
+                  <span className="text-[9px] font-mono text-cyan-700 dark:text-neon-cyan px-2 py-0.5 font-bold">+{project.stack.length - 3}</span>
                 )}
               </div>
             </motion.div>
@@ -91,7 +91,7 @@ const Projects: React.FC = () => {
                 <div className="flex justify-between items-center p-8 border-b border-slate-100 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.02]">
                   <div>
                     <h3 className="text-2xl font-display font-bold text-slate-900 dark:text-white mb-1">{selectedProject.title}</h3>
-                    <p className="text-[10px] font-mono text-neon-cyan uppercase tracking-[0.3em] font-bold">Project Documentation // Verified</p>
+                    <p className="text-[10px] font-mono text-cyan-700 dark:text-neon-cyan uppercase tracking-[0.3em] font-bold">Project Documentation // Verified</p>
                   </div>
                   <div className="flex items-center gap-4">
                     {selectedProject.url && (
@@ -99,7 +99,7 @@ const Projects: React.FC = () => {
                         href={selectedProject.url} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 bg-neon-cyan/10 hover:bg-neon-cyan/20 dark:bg-neon-cyan/20 dark:hover:bg-neon-cyan/30 text-neon-cyan px-4 py-2 rounded-full border border-neon-cyan/40 transition-all group/btn shadow-sm"
+                        className="flex items-center gap-2 bg-cyan-700/10 hover:bg-cyan-700/20 dark:bg-neon-cyan/20 dark:hover:bg-neon-cyan/30 text-cyan-700 dark:text-neon-cyan px-4 py-2 rounded-full border border-cyan-700/40 dark:border-neon-cyan/40 transition-all group/btn shadow-sm"
                       >
                         <Zap size={14} className="group-hover/btn:animate-bounce" />
                         <span className="text-[10px] font-mono font-bold uppercase tracking-widest">Launch Protocol</span>
@@ -122,14 +122,14 @@ const Projects: React.FC = () => {
                     <p className="text-slate-600 dark:text-gray-300 leading-relaxed font-body">{selectedProject.details.problem}</p>
                   </div>
 
-                  <div className="pl-6 border-l border-neon-cyan/30 space-y-3">
-                    <span className="text-neon-cyan font-mono text-[10px] uppercase tracking-widest block opacity-70 font-bold">Strategic Countermeasure</span>
+                  <div className="pl-6 border-l border-cyan-700/30 dark:border-neon-cyan/30 space-y-3">
+                    <span className="text-cyan-700 dark:text-neon-cyan font-mono text-[10px] uppercase tracking-widest block opacity-70 font-bold">Strategic Countermeasure</span>
                     <p className="text-slate-600 dark:text-gray-300 leading-relaxed font-body">{selectedProject.details.solution}</p>
                   </div>
 
                   <div className="space-y-3">
                     <span className="text-slate-900 dark:text-white font-mono text-[10px] uppercase tracking-widest block opacity-70 font-bold">Mission Success Outcome</span>
-                    <p className="text-neon-cyan font-medium font-display text-lg">{selectedProject.details.outcome}</p>
+                    <p className="text-cyan-700 dark:text-neon-cyan font-medium font-display text-lg">{selectedProject.details.outcome}</p>
                   </div>
 
                   <div className="pt-8 border-t border-slate-100 dark:border-white/5">
